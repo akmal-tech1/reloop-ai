@@ -1,0 +1,108 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Orders — ReLoop</title>
+  <meta name="description" content="Your ReLoop order history.">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Georgia:ital,wght@0,400;0,700;1,400&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="css/system.css">
+  <style>
+    .order-card { border: var(--border-width) var(--border-style) var(--color-border); border-radius: var(--radius-lg); padding: var(--space-6); background: var(--color-background); margin-bottom: var(--space-4); display: grid; grid-template-columns: 1fr auto; gap: var(--space-6); align-items: center; }
+    @media (max-width: 640px) { .order-card { grid-template-columns: 1fr; } }
+    .order-items { display: flex; gap: var(--space-3); flex-wrap: wrap; }
+    .order-item-img { width: 64px; height: 64px; border-radius: var(--radius-md); object-fit: cover; background: var(--color-muted-bg); }
+    .order-meta { font-size: var(--text-sm); color: var(--color-text-muted); }
+    .order-total { font-weight: var(--font-weight-bold); color: var(--color-noir-black); font-size: var(--text-lg); }
+    .status-badge { display: inline-block; font-size: var(--text-xs); font-weight: var(--font-weight-bold); padding: var(--space-1) var(--space-3); border-radius: var(--radius-full); }
+    .status--delivered { background: #E6F4EA; color: var(--color-success); }
+    .status--shipped { background: #EAF3FD; color: #1D4ED8; }
+    .status--pending { background: var(--color-muted-bg); color: var(--color-warning); }
+    .empty-state { text-align: center; padding: var(--space-16) 0; color: var(--color-text-muted); }
+  </style>
+</head>
+<body>
+  <a href="#main" class="visually-hidden">Skip to main content</a>
+
+  <header class="site-header" id="header">
+    <div class="container site-header__inner">
+      <a href="index.html" class="brand" aria-label="ReLoop home">
+        <span class="brand__mark" aria-hidden="true">R</span>
+        ReLoop
+      </a>
+      <nav class="nav" aria-label="Main navigation">
+        <button class="nav__toggle" aria-label="Open menu" aria-expanded="false">☰</button>
+        <a href="index.html" class="nav__link">Home</a>
+        <a href="marketplace.html" class="nav__link">Marketplace</a>
+        <a href="sell-product.html" class="nav__link nav__sell">Sell</a>
+        <div class="nav__actions">
+          <a href="wishlist.html" class="nav__link" aria-label="Wishlist">❤</a>
+          <a href="cart.html" class="nav__link" aria-label="Cart">🛒 <span class="nav__cart-count">0</span></a>
+          <a href="auth.html" class="nav__link nav__login">Log in</a>
+        </div>
+      </nav>
+    </div>
+  </header>
+
+  <main id="main">
+    <section class="section--lg">
+      <div class="container">
+        <h1 class="font-display text-2xl text-noir mb-8">Orders</h1>
+        <div id="orders-empty" class="empty-state">
+          <p class="text-lg">No orders yet.</p>
+          <p class="text-sm mt-2">Your purchases will appear here.</p>
+          <a href="marketplace.html" class="btn btn--primary mt-6 inline-block">Start shopping</a>
+        </div>
+        <div id="orders-list" class="hidden">
+          <!-- populated by JS -->
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container site-footer__inner">
+      <div>
+        <div class="brand__mark" aria-hidden="true" style="width:28px;height:28px;font-size:var(--text-xs);">R</div>
+        <div class="footer__brand mt-2">ReLoop</div>
+      </div>
+    </div>
+    <div class="footer__bottom">&copy; <span id="year"></span> ReLoop.</div>
+  </footer>
+
+  <script src="js/system.js"></script>
+  <script>
+    document.getElementById("year").textContent = new Date().getFullYear();
+    // Frontend-only sample orders (sample data). Real orders handled by FastAPI in Phase 2.
+    const orders = [
+      { id: "RL-1001", date: "2026-11-20", total: 450, status: "delivered", items: [{ title: "Mid-Century Teak Sideboard", img: "https://images.unsplash.com/photo-1563329432-4e69f0575203?w=160&q=80" }] },
+      { id: "RL-1004", date: "2026-11-12", total: 45, status: "delivered", items: [{ title: "Patagonia Fleece Jacket", img: "https://images.unsplash.com/photo-1544904811-1e7e72d6bb35?w=160&q=80" }] },
+      { id: "RL-1009", date: "2026-12-01", total: 180, status: "shipped", items: [{ title: "Film Camera — Canon AE-1", img: "https://images.unsplash.com/photo-1516035069371-29a1b2440332?w=160&q=80" }] },
+    ];
+    const list = document.getElementById("orders-list");
+    const empty = document.getElementById("orders-empty");
+    if (orders.length === 0) { empty.classList.remove("hidden"); list.classList.add("hidden"); }
+    else {
+      empty.classList.add("hidden");
+      list.classList.remove("hidden");
+      list.innerHTML = orders.map((o) => `
+        <div class="order-card">
+          <div>
+            <div class="flex justify-between items-start mb-2">
+              <div class="font-semibold text-noir">Order #${o.id}</div>
+              <span class="status-badge status--${o.status}">${o.status}</span>
+            </div>
+            <div class="order-meta">${o.date}, ${o.items.length} item${o.items.length !== 1 ? "s" : ""}</div>
+            <div class="order-items mt-3">
+              ${o.items.map((it) => `<img src="${it.img}" alt="${it.title}" class="order-item-img" title="${it.title}">`).join("")}
+            </div>
+          </div>
+          <div class="order-total">${RELOOP.formatPrice(o.total)}</div>
+        </div>
+      `).join("");
+    }
+  </script>
+</body>
+</html>

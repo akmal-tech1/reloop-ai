@@ -1,0 +1,101 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Offers — ReLoop</title>
+  <meta name="description" content="Offers made and received on ReLoop.">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Georgia:ital,wght@0,400;0,700;1,400&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="css/system.css">
+  <style>
+    .offer-card { border: var(--border-width) var(--border-style) var(--color-border); border-radius: var(--radius-lg); padding: var(--space-6); background: var(--color-background); margin-bottom: var(--space-4); display: flex; justify-content: space-between; align-items: center; }
+    .offer-info { flex: 1; }
+    .offer-title { font-weight: var(--font-weight-semibold); color: var(--color-noir-black); margin-bottom: var(--space-1); }
+    .offer-meta { font-size: var(--text-sm); color: var(--color-text-muted); }
+    .offer-actions { display: flex; gap: var(--space-2); }
+    .badge { display: inline-block; font-size: var(--text-xs); font-weight: var(--font-weight-bold); padding: var(--space-1) var(--space-3); border-radius: var(--radius-full); }
+    .badge--pending { background: var(--color-muted-bg); color: var(--color-warning); }
+    .badge--accepted { background: #E6F4EA; color: var(--color-success); }
+    .badge--rejected { background: #FDECEA; color: var(--color-danger); }
+    .empty-state { text-align: center; padding: var(--space-16) 0; color: var(--color-text-muted); }
+  </style>
+</head>
+<body>
+  <a href="#main" class="visually-hidden">Skip to main content</a>
+
+  <header class="site-header" id="header">
+    <div class="container site-header__inner">
+      <a href="index.html" class="brand" aria-label="ReLoop home">
+        <span class="brand__mark" aria-hidden="true">R</span>
+        ReLoop
+      </a>
+      <nav class="nav" aria-label="Main navigation">
+        <button class="nav__toggle" aria-label="Open menu" aria-expanded="false">☰</button>
+        <a href="index.html" class="nav__link">Home</a>
+        <a href="marketplace.html" class="nav__link">Marketplace</a>
+        <a href="sell-product.html" class="nav__link nav__sell">Sell</a>
+        <div class="nav__actions">
+          <a href="wishlist.html" class="nav__link" aria-label="Wishlist">❤</a>
+          <a href="cart.html" class="nav__link" aria-label="Cart">🛒 <span class="nav__cart-count">0</span></a>
+          <a href="auth.html" class="nav__link nav__login">Log in</a>
+        </div>
+      </nav>
+    </div>
+  </header>
+
+  <main id="main">
+    <section class="section--lg">
+      <div class="container">
+        <h1 class="font-display text-2xl text-noir mb-8">Offers</h1>
+        <div class="empty-state" id="offers-empty">
+          <p class="text-lg">No offers yet.</p>
+          <p class="text-sm mt-2">When buyers make offers on your listings — or you make offers on others — they’ll appear here.</p>
+          <a href="marketplace.html" class="btn btn--primary mt-6 inline-block">Browse marketplace</a>
+        </div>
+        <div id="offers-list" class="hidden">
+          <!-- populated by JS -->
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container site-footer__inner">
+      <div>
+        <div class="brand__mark" aria-hidden="true" style="width:28px;height:28px;font-size:var(--text-xs);">R</div>
+        <div class="footer__brand mt-2">ReLoop</div>
+      </div>
+    </div>
+    <div class="footer__bottom">&copy; <span id="year"></span> ReLoop.</div>
+  </footer>
+
+  <script src="js/system.js"></script>
+  <script>
+    document.getElementById("year").textContent = new Date().getFullYear();
+    // Frontend-only sample offers (sample data). Real offers handled by FastAPI in Phase 2.
+    const offers = [
+      { item: "Vintage Leather Armchair", amount: 280, status: "pending", role: "received" },
+      { item: "Mechanical Keyboard (Cherry MX)", amount: 90, status: "accepted", role: "sent" },
+      { item: "Patagonia Fleece Jacket", amount: 35, status: "rejected", role: "sent" },
+    ];
+    const list = document.getElementById("offers-list");
+    const empty = document.getElementById("offers-empty");
+    if (offers.length === 0) { empty.classList.remove("hidden"); list.classList.add("hidden"); }
+    else {
+      empty.classList.add("hidden");
+      list.classList.remove("hidden");
+      list.innerHTML = offers.map((o) => `
+        <div class="offer-card">
+          <div class="offer-info">
+            <div class="offer-title">${o.item}</div>
+            <div class="offer-meta">${RELOOP.formatPrice(o.amount)}, ${o.role === "received" ? "Offer received" : "Offer sent"}</div>
+          </div>
+          <span class="badge badge--${o.status}">${o.status}</span>
+        </div>
+      `).join("");
+    }
+  </script>
+</body>
+</html>

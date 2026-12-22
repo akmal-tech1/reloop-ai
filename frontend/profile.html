@@ -1,0 +1,132 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Profile — ReLoop</title>
+  <meta name="description" content="Your ReLoop profile and account settings.">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Georgia:ital,wght@0,400;0,700;1,400&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="css/system.css">
+  <style>
+    .profile-wrap { max-width: 800px; margin: 0 auto; }
+    .profile-grid { display: grid; grid-template-columns: 260px 1fr; gap: var(--space-8); align-items: start; }
+    .profile-card { border: var(--border-width) var(--border-style) var(--color-border); border-radius: var(--radius-lg); padding: var(--space-6); background: var(--color-background); }
+    .avatar { width: 96px; height: 96px; border-radius: var(--radius-full); background: var(--color-primary); color: #fff; display: flex; align-items: center; justify-content: center; font-weight: var(--font-weight-bold); font-size: var(--text-2xl); margin: 0 auto var(--space-4); }
+    .profile-name { font-family: var(--font-display); font-size: var(--text-xl); font-weight: var(--font-weight-bold); color: var(--color-noir-black); text-align: center; margin-bottom: var(--space-1); }
+    .profile-role { text-align: center; font-size: var(--text-sm); color: var(--color-text-muted); margin-bottom: var(--space-4); }
+    .profile-email { font-size: var(--text-sm); color: var(--color-text-muted); word-break: break-all; }
+    .settings-section { margin-bottom: var(--space-8); }
+    .settings-section h3 { font-size: var(--text-lg); font-weight: var(--font-weight-semibold); color: var(--color-noir-black); margin-bottom: var(--space-4); }
+    .setting-row { display: flex; justify-content: space-between; align-items: center; padding: var(--space-4) 0; border-bottom: var(--border-width) var(--border-style) var(--color-border-soft); }
+    .setting-row:last-child { border-bottom: none; }
+    .setting-label { font-size: var(--text-sm); color: var(--color-text); }
+    .setting-value { font-size: var(--text-sm); color: var(--color-text-muted); }
+    .btn-sm { padding: var(--space-1) var(--space-4); font-size: var(--text-xs); }
+    @media (max-width: 640px) { .profile-grid { grid-template-columns: 1fr; } }
+  </style>
+</head>
+<body>
+  <a href="#main" class="visually-hidden">Skip to main content</a>
+
+  <header class="site-header" id="header">
+    <div class="container site-header__inner">
+      <a href="index.html" class="brand" aria-label="ReLoop home">
+        <span class="brand__mark" aria-hidden="true">R</span>
+        ReLoop
+      </a>
+      <nav class="nav" aria-label="Main navigation">
+        <button class="nav__toggle" aria-label="Open menu" aria-expanded="false">☰</button>
+        <a href="index.html" class="nav__link">Home</a>
+        <a href="marketplace.html" class="nav__link">Marketplace</a>
+        <a href="sell-product.html" class="nav__link nav__sell">Sell</a>
+        <div class="nav__actions">
+          <a href="wishlist.html" class="nav__link" aria-label="Wishlist">❤</a>
+          <a href="cart.html" class="nav__link" aria-label="Cart">🛒 <span class="nav__cart-count">0</span></a>
+          <a href="profile.html" class="nav__link nav__profile nav__link--active">
+            <span class="nav__user-name text-sm"></span>
+          </a>
+          <a href="#" class="nav__link nav__logout hidden">Log out</a>
+        </div>
+      </nav>
+    </div>
+  </header>
+
+  <main id="main">
+    <section class="section--lg">
+      <div class="container profile-wrap">
+        <h1 class="font-display text-2xl text-noir mb-8">Profile</h1>
+        <div class="profile-grid">
+          <div class="profile-card">
+            <div class="avatar" id="profile-avatar">?</div>
+            <div class="profile-name" id="profile-name">—</div>
+            <div class="profile-role" id="profile-role">—</div>
+            <div class="profile-email" id="profile-email">—</div>
+            <div class="mt-6 text-center">
+              <button class="btn btn--outline btn-sm" id="edit-profile">Edit profile</button>
+            </div>
+          </div>
+          <div>
+            <div class="settings-section">
+              <h3>Account</h3>
+              <div class="setting-row">
+                <div><div class="setting-label">Email</div><div class="setting-value" id="setting-email">—</div></div>
+                <button class="btn btn--outline btn-sm">Change</button>
+              </div>
+              <div class="setting-row">
+                <div><div class="setting-label">Password</div><div class="setting-value">••••••••</div></div>
+                <button class="btn btn--outline btn-sm">Change</button>
+              </div>
+            </div>
+            <div class="settings-section">
+              <h3>Preferences</h3>
+              <div class="setting-row">
+                <div><div class="setting-label">Email notifications</div><div class="setting-value">On</div></div>
+                <button class="btn btn--outline btn-sm">Manage</button>
+              </div>
+              <div class="setting-row">
+                <div><div class="setting-label">SMS notifications</div><div class="setting-value">Off</div></div>
+                <button class="btn btn--outline btn-sm">Manage</button>
+              </div>
+            </div>
+            <div class="settings-section">
+              <h3>Danger zone</h3>
+              <div class="setting-row">
+                <div><div class="setting-label">Deactivate account</div><div class="setting-value text-danger">Irreversible</div></div>
+                <button class="btn btn--outline btn-sm text-danger">Deactivate</button>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container site-footer__inner">
+      <div>
+        <div class="brand__mark" aria-hidden="true" style="width:28px;height:28px;font-size:var(--text-xs);">R</div>
+        <div class="footer__brand mt-2">ReLoop</div>
+      </div>
+    </div>
+    <div class="footer__bottom">&copy; <span id="year"></span> ReLoop.</div>
+  </footer>
+
+  <script src="js/system.js"></script>
+  <script>
+    document.getElementById("year").textContent = new Date().getFullYear();
+    const user = RELOOP.getUser();
+    if (!user) window.location.href = "auth.html";
+    const initials = user.name.split(" ").map((n) => n[0]).join("").toUpperCase();
+    document.getElementById("profile-avatar").textContent = initials;
+    document.getElementById("profile-name").textContent = user.name;
+    document.getElementById("profile-role").textContent = (user.role || "buyer").charAt(0).toUpperCase() + (user.role || "buyer").slice(1);
+    document.getElementById("profile-email").textContent = user.email;
+    document.getElementById("setting-email").textContent = user.email;
+    document.getElementById("edit-profile").addEventListener("click", () => {
+      alert("Profile editing is handled in Phase 2.");
+    });
+  </script>
+</body>
+</html>

@@ -1,0 +1,173 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>ReLoop — Buy & Sell Quality Second-Hand Goods</title>
+  <meta name="description" content="ReLoop is the AI-powered second-hand marketplace. Buy and sell furniture, electronics, clothing, home goods and more — sustainably and affordably.">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Georgia:ital,wght@0,400;0,700;1,400&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="css/system.css">
+</head>
+<body>
+  <!-- Skip link -->
+  <a href="#main" class="visually-hidden">Skip to main content</a>
+
+  <header class="site-header" id="header">
+    <div class="container site-header__inner">
+      <a href="index.html" class="brand" aria-label="ReLoop home">
+        <span class="brand__mark" aria-hidden="true">R</span>
+        ReLoop
+      </a>
+      <nav class="nav" aria-label="Main navigation">
+        <button class="nav__toggle" aria-label="Open menu" aria-expanded="false">☰</button>
+        <a href="index.html" class="nav__link nav__link--active">Home</a>
+        <a href="marketplace.html" class="nav__link">Marketplace</a>
+        <a href="sell-product.html" class="nav__link nav__sell">Sell</a>
+        <div class="nav__actions">
+          <a href="wishlist.html" class="nav__link" aria-label="Wishlist">❤</a>
+          <a href="cart.html" class="nav__link" aria-label="Cart">🛒 <span class="nav__cart-count" style="font-size:0.7rem;">0</span></a>
+          <a href="auth.html" class="nav__link nav__login">Log in</a>
+          <div class="nav__profile hidden nav__actions" style="display:flex;align-items:center;gap:var(--space-2);">
+            <span class="nav__user-name text-sm"></span>
+            <a href="profile.html" class="btn btn--ghost btn--sm">Profile</a>
+          </div>
+          <a href="#" class="nav__link nav__logout hidden">Log out</a>
+        </div>
+      </nav>
+    </div>
+  </header>
+
+  <main id="main">
+    <!-- Hero -->
+    <section class="hero" aria-labelledby="hero-title">
+      <div class="container">
+        <div class="hero__content">
+          <span class="hero__badge">Second-hand marketplace</span>
+          <h1 class="hero__title font-display" id="hero-title">Buy great things. Keep them in the loop.</h1>
+          <p class="hero__desc">ReLoop is the curated marketplace for quality second-hand products — furniture, electronics, clothing and home essentials, listed by real people and surfaced by AI that learns what you love.</p>
+          <div class="hero__actions">
+            <a href="marketplace.html" class="btn btn--primary btn--lg">Browse Marketplace</a>
+            <a href="sell-product.html" class="btn btn--outline btn--lg">List Something</a>
+          </div>
+        </div>
+        <div class="hero__visual" aria-hidden="true">
+          <img src="https://images.unsplash.com/photo-1563329432-4e69f0575203?w=1200&q=80" alt="Decorative furniture" loading="lazy" style="width:100%;height:100%;object-fit:cover;">
+        </div>
+      </div>
+    </section>
+
+    <!-- Category navigation -->
+    <section class="section--sm" aria-labelledby="categories-title">
+      <div class="container">
+        <div class="flex justify-between items-center mb-6">
+          <h2 id="categories-title" class="font-display text-2xl text-noir">Shop by category</h2>
+          <a href="marketplace.html" class="text-sm text-cherry font-semibold">View all</a>
+        </div>
+        <div class="grid grid--4" id="category-grid" aria-label="Categories">
+          <!-- populated by JS -->
+        </div>
+      </div>
+    </section>
+
+    <!-- Featured listings -->
+    <section class="section" aria-labelledby="featured-title">
+      <div class="container">
+        <div class="flex justify-between items-center mb-8">
+          <h2 id="featured-title" class="font-display text-2xl text-noir">Featured listings</h2>
+          <a href="marketplace.html" class="text-sm text-cherry font-semibold">View all</a>
+        </div>
+        <div class="grid grid--4" id="featured-grid" aria-label="Featured products">
+          <!-- populated by JS -->
+        </div>
+      </div>
+    </section>
+
+    <!-- Why ReLoop -->
+    <section class="section" style="background:var(--color-muted-bg);" aria-labelledby="why-title">
+      <div class="container grid grid--3" style="gap:var(--space-10);align-items:start;">
+        <div>
+          <h2 id="why-title" class="font-display text-3xl text-noir mb-4">Why ReLoop?</h2>
+          <p class="text-lg text-muted mb-6 leading-relaxed">Every product gets a second life. We make buying second-hand simple, trustworthy and rewarding — for your wallet and the planet.</p>
+          <ul class="flex flex--col gap-4">
+            <li class="flex gap-3"><span class="text-cherry font-bold">✔</span><span>Quality-checked second-hand goods</span></li>
+            <li class="flex gap-3"><span class="text-cherry font-bold">✔</span><span>Fair prices set by real owners</span></li>
+            <li class="flex gap-3"><span class="text-cherry font-bold">✔</span><span>AI-powered recommendations</span></li>
+            <li class="flex gap-3"><span class="text-cherry font-bold">✔</span><span>Secure messaging &amp; payments (coming soon)</span></li>
+          </ul>
+        </div>
+        <div class="grid grid--2 gap-4">
+          <div class="card p-6">
+            <h3 class="font-semibold text-lg mb-2">Sell in 60 seconds</h3>
+            <p class="text-sm text-muted">Snap photos, set a price, publish. Your listing goes live instantly.</p>
+          </div>
+          <div class="card p-6">
+            <h3 class="font-semibold text-lg mb-2">Buy with confidence</h3>
+            <p class="text-sm text-muted">Condition grades, seller ratings and local pickup or shipping.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container site-footer__inner">
+      <div>
+        <div class="brand__mark" aria-hidden="true" style="width:28px;height:28px;font-size:var(--text-xs);">R</div>
+        <div class="footer__brand mt-2">ReLoop</div>
+        <p class="text-sm text-muted mt-4">The second-hand marketplace, reimagined.</p>
+      </div>
+      <div>
+        <div class="footer__title">Marketplace</div>
+        <ul class="footer__list">
+          <li><a href="marketplace.html" class="footer__link">Browse all</a></li>
+          <li><a href="sell-product.html" class="footer__link">Sell an item</a></li>
+          <li><a href="#" class="footer__link">Categories</a></li>
+        </ul>
+      </div>
+      <div>
+        <div class="footer__title">Help</div>
+        <ul class="footer__list">
+          <li><a href="#" class="footer__link">How it works</a></li>
+          <li><a href="#" class="footer__link">FAQ</a></li>
+          <li><a href="#" class="footer__link">Contact us</a></li>
+        </ul>
+      </div>
+      <div>
+        <div class="footer__title">Legal</div>
+        <ul class="footer__list">
+          <li><a href="#" class="footer__link">Privacy</a></li>
+          <li><a href="#" class="footer__link">Terms</a></li>
+          <li><a href="#" class="footer__link">Safety</a></li>
+        </ul>
+      </div>
+    </div>
+    <div class="footer__bottom">
+      &copy; <span id="year"></span> ReLoop. Second-hand by design.
+    </div>
+  </footer>
+
+  <!-- Toast -->
+  <div id="toast" class="hidden" style="position:fixed;bottom:24px;right:24px;background:var(--color-noir-black);color:#fff;padding:var(--space-3) var(--space-6);border-radius:var(--radius-md);box-shadow:var(--shadow-lg);z-index:100;font-size:var(--text-sm);"></div>
+
+  <script src="js/system.js"></script>
+  <script>
+    document.getElementById("year").textContent = new Date().getFullYear();
+    // Render category chips
+    const catGrid = document.getElementById("category-grid");
+    if (catGrid) {
+      catGrid.innerHTML = RELOOP.SAMPLE_CATEGORIES.map(c => `
+        <a href="marketplace.html?cat=${c.id}" class="btn btn--outline text-sm" style="text-align:center;">
+          ${c.name} <span class="text-xs text-muted">(${c.count})</span>
+        </a>
+      `).join("");
+    }
+    // Render featured products
+    const featGrid = document.getElementById("featured-grid");
+    if (featGrid) {
+      RELOOP.renderProductGrid(RELOOP.SAMPLE_PRODUCTS.slice(0, 4), "#featured-grid");
+    }
+  </script>
+</body>
+</html>

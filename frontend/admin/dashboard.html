@@ -1,0 +1,149 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Admin dashboard — ReLoop</title>
+  <meta name="description" content="ReLoop admin — platform overview and moderation.">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Georgia:ital,wght@0,400;0,700;1,400&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="../css/system.css">
+  <style>
+    .admin-wrap { max-width: 1100px; margin: 0 auto; }
+    .admin-nav { display: flex; gap: var(--space-2); margin-bottom: var(--space-8); border-bottom: var(--border-width) var(--border-style) var(--color-border-soft); padding-bottom: var(--space-4); }
+    .admin-tab { padding: var(--space-2) var(--space-4); font-size: var(--text-sm); font-weight: var(--font-weight-medium); color: var(--color-text-muted); background: var(--color-background); border: var(--border-width) var(--border-style) var(--color-border); border-radius: var(--radius-md); cursor: pointer; transition: all var(--transition-fast); }
+    .admin-tab--active { background: var(--color-primary); color: #fff; border-color: var(--color-primary); }
+    .stat-card { background: var(--color-background); border: var(--border-width) var(--border-style) var(--color-border); border-radius: var(--radius-lg); padding: var(--space-6); }
+    .stat-value { font-size: var(--text-2xl); font-weight: var(--font-weight-bold); color: var(--color-noir-black); }
+    .stat-label { font-size: var(--text-sm); color: var(--color-text-muted); }
+    .table-wrap { border: var(--border-width) var(--border-style) var(--color-border); border-radius: var(--radius-lg); overflow: hidden; background: var(--color-background); }
+    table { width: 100%; border-collapse: collapse; font-size: var(--text-sm); }
+    th, td { padding: var(--space-4); text-align: left; border-bottom: var(--border-width) var(--border-style) var(--color-border-soft); }
+    th { font-weight: var(--font-weight-semibold); color: var(--color-noir-black); background: var(--color-muted-bg); }
+    tr:last-child td { border-bottom: none; }
+    .badge { display: inline-block; font-size: var(--text-xs); font-weight: var(--font-weight-bold); padding: var(--space-1) var(--space-3); border-radius: var(--radius-full); }
+    .badge--pending { background: var(--color-muted-bg); color: var(--color-warning); }
+    .badge--active { background: #E6F4EA; color: var(--color-success); }
+    .empty-state { text-align: center; padding: var(--space-16) 0; color: var(--color-text-muted); }
+  </style>
+</head>
+<body>
+  <a href="#main" class="visually-hidden">Skip to main content</a>
+
+  <header class="site-header" id="header">
+    <div class="container site-header__inner">
+      <a href="../index.html" class="brand" aria-label="ReLoop home">
+        <span class="brand__mark" aria-hidden="true">R</span>
+        ReLoop
+      </a>
+      <nav class="nav" aria-label="Main navigation">
+        <button class="nav__toggle" aria-label="Open menu" aria-expanded="false">☰</button>
+        <a href="../index.html" class="nav__link">Home</a>
+        <a href="../marketplace.html" class="nav__link">Marketplace</a>
+        <a href="dashboard.html" class="nav__link nav__link--active">Admin</a>
+        <div class="nav__actions">
+          <a href="../auth.html" class="nav__link nav__login">Log in</a>
+        </div>
+      </nav>
+    </div>
+  </header>
+
+  <main id="main">
+    <section class="section--lg">
+      <div class="container admin-wrap">
+        <h1 class="font-display text-2xl text-noir mb-8">Admin dashboard</h1>
+
+        <div class="grid grid--4 mb-8">
+          <div class="stat-card">
+            <div class="stat-value">1,204</div>
+            <div class="stat-label">Total listings</div>
+          </div>
+          <div class="stat-card">
+            <div class="stat-value">842</div>
+            <div class="stat-label">Total users</div>
+          </div>
+          <div class="stat-card">
+            <div class="stat-value">312</div>
+            <div class="stat-label">Pending moderation</div>
+          </div>
+          <div class="stat-card">
+            <div class="stat-value">$18,450</div>
+            <div class="stat-label">GMV (sample)</div>
+          </div>
+        </div>
+
+        <div class="admin-nav">
+          <button class="admin-tab admin-tab--active">Listings</button>
+          <button class="admin-tab">Users</button>
+          <button class="admin-tab">Reports</button>
+          <button class="admin-tab">Settings</button>
+        </div>
+
+        <div id="admin-listings" class="table-wrap">
+          <table>
+            <thead>
+              <tr>
+                <th style="width:48px;">#</th>
+                <th>Listing</th>
+                <th>Seller</th>
+                <th>Price</th>
+                <th>Status</th>
+                <th style="width:140px;">Actions</th>
+              </tr>
+            </thead>
+            <tbody id="admin-table-body">
+              <!-- populated by JS -->
+            </tbody>
+          </table>
+        </div>
+        <div id="admin-empty" class="empty-state hidden">
+          <p class="text-lg">No items to display.</p>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container site-footer__inner">
+      <div>
+        <div class="brand__mark" aria-hidden="true" style="width:28px;height:28px;font-size:var(--text-xs);">R</div>
+        <div class="footer__brand mt-2">ReLoop</div>
+      </div>
+    </div>
+    <div class="footer__bottom">&copy; <span id="year"></span> ReLoop.</div>
+  </footer>
+
+  <script src="../js/system.js"></script>
+  <script>
+    document.getElementById("year").textContent = new Date().getFullYear();
+    // Frontend-only sample moderation data (sample data). Real moderation handled by FastAPI in Phase 2.
+    const listings = [
+      { id: 1, title: "Mid-Century Teak Sideboard", seller: "Alex R.", price: 450, status: "active" },
+      { id: 2, title: "Vintage Leather Armchair", seller: "Maya T.", price: 320, status: "pending" },
+      { id: 3, title: "Mechanical Keyboard", seller: "Devon K.", price: 95, status: "active" },
+      { id: 4, title: "Patagonia Fleece Jacket", seller: "Sam P.", price: 45, status: "active" },
+      { id: 5, title: "Cast Iron Dutch Oven", seller: "Lena O.", price: 60, status: "pending" },
+    ];
+    const body = document.getElementById("admin-table-body");
+    const empty = document.getElementById("admin-empty");
+    body.innerHTML = listings.map((l) => `
+      <tr>
+        <td>#${l.id}</td>
+        <td>${l.title}</td>
+        <td>${l.seller}</td>
+        <td>${RELOOP.formatPrice(l.price)}</td>
+        <td><span class="badge badge--${l.status}">${l.status}</span></td>
+        <td>
+          <button class="btn btn--outline btn-sm" onclick="RELOOP.onApprove(${l.id})">Approve</button>
+          <button class="btn btn--outline btn-sm text-danger" onclick="RELOOP.onReject(${l.id})">Reject</button>
+        </td>
+      </tr>
+    `).join("");
+    if (listings.length === 0) { document.getElementById("admin-listings").classList.add("hidden"); empty.classList.remove("hidden"); }
+
+    RELOOP.onApprove = (id) => { alert(`Listing #${id} approved (Phase 2 backend).`); };
+    RELOOP.onReject = (id) => { alert(`Listing #${id} rejected (Phase 2 backend).`); };
+  </script>
+</body>
+</html>

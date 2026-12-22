@@ -1,0 +1,214 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Sell an item — ReLoop</title>
+  <meta name="description" content="List your second-hand item on ReLoop.">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Georgia:ital,wght@0,400;0,700;1,400&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="css/system.css">
+  <style>
+    .sell-wrap { max-width: 700px; margin: 0 auto; }
+    .stepper { display: flex; gap: var(--space-2); margin-bottom: var(--space-8); font-size: var(--text-xs); color: var(--color-text-light); }
+    .step { display: flex; align-items: center; gap: var(--space-2); }
+    .step__dot { width: 20px; height: 20px; border-radius: var(--radius-full); background: var(--color-border); display: flex; align-items: center; justify-content: center; font-weight: var(--font-weight-bold); font-size: var(--text-xs); }
+    .step__dot--active { background: var(--color-primary); color: #fff; }
+    .step__dot--done { background: var(--color-success); color: #fff; }
+    .preview-card { border: var(--border-width) var(--border-style) var(--color-border); border-radius: var(--radius-lg); padding: var(--space-6); background: var(--color-background); margin-top: var(--space-6); }
+    .preview-media { width: 100%; height: 220px; background: var(--color-muted-bg); border-radius: var(--radius-lg); overflow: hidden; margin-bottom: var(--space-4); display: flex; align-items: center; justify-content: center; color: var(--color-text-light); font-size: var(--text-sm); }
+    .image-input { border: var(--border-width) var(--border-style) var(--color-border); border-radius: var(--radius-md); padding: var(--space-4) var(--space-6); background: var(--color-background); cursor: pointer; transition: border-color var(--transition-fast); width: 100%; text-align: left; font-size: var(--text-sm); color: var(--color-text-muted); }
+    .image-input:hover { border-color: var(--color-primary); color: var(--color-primary); }
+    .form-grid { display: grid; grid-template-columns: 1fr 1fr; gap: var(--space-4); }
+    @media (max-width: 640px) { .form-grid { grid-template-columns: 1fr; } }
+  </style>
+</head>
+<body>
+  <a href="#main" class="visually-hidden">Skip to main content</a>
+
+  <header class="site-header" id="header">
+    <div class="container site-header__inner">
+      <a href="index.html" class="brand" aria-label="ReLoop home">
+        <span class="brand__mark" aria-hidden="true">R</span>
+        ReLoop
+      </a>
+      <nav class="nav" aria-label="Main navigation">
+        <button class="nav__toggle" aria-label="Open menu" aria-expanded="false">☰</button>
+        <a href="index.html" class="nav__link">Home</a>
+        <a href="marketplace.html" class="nav__link">Marketplace</a>
+        <a href="sell-product.html" class="nav__link nav__sell nav__link--active">Sell</a>
+        <div class="nav__actions">
+          <a href="auth.html" class="nav__link nav__login">Log in</a>
+        </div>
+      </nav>
+    </div>
+  </header>
+
+  <main id="main">
+    <section class="section--lg">
+      <div class="container sell-wrap">
+        <div class="flex justify-between items-start mb-8">
+          <div>
+            <h1 class="font-display text-3xl text-noir mb-2">List an item</h1>
+            <p class="text-muted">Turn something you no longer need into someone else's treasure.</p>
+          </div>
+        </div>
+
+        <div class="stepper">
+          <div class="step"><div class="step__dot step__dot--done">1</div><span>Details</span></div>
+          <div class="step"><div class="step__dot step__dot--done">2</div><span>Photos</span></div>
+          <div class="step"><div class="step__dot step__dot--active">3</div><span>Publish</span></div>
+        </div>
+
+        <form id="sell-form" novalidate>
+          <div class="form-grid">
+            <div class="field">
+              <label class="field-label" for="s-title">Title <span style="color:var(--color-danger);">*</span></label>
+              <input type="text" id="s-title" name="title" class="field-input" required placeholder="e.g. Mid-century teak sideboard" aria-required="true">
+              <div class="field-error">Please enter a title.</div>
+            </div>
+            <div class="field">
+              <label class="field-label" for="s-category">Category</label>
+              <select id="s-category" name="category" class="field-input">
+                <option value="">Select a category</option>
+                <option value="Furniture">Furniture</option>
+                <option value="Electronics">Electronics</option>
+                <option value="Clothing">Clothing</option>
+                <option value="Home &amp; Kitchen">Home &amp; Kitchen</option>
+                <option value="Books &amp; Media">Books &amp; Media</option>
+                <option value="Sports &amp; Outdoors">Sports &amp; Outdoors</option>
+              </select>
+            </div>
+            <div class="field">
+              <label class="field-label" for="s-price">Price (USD) <span style="color:var(--color-danger);">*</span></label>
+              <input type="number" id="s-price" name="price" class="field-input" required min="0" step="0.01" placeholder="0.00" aria-required="true">
+              <div class="field-error">Enter a valid price.</div>
+            </div>
+            <div class="field">
+              <label class="field-label" for="s-condition">Condition <span style="color:var(--color-danger);">*</span></label>
+              <select id="s-condition" name="condition" class="field-input" required>
+                <option value="">Select condition</option>
+                <option value="Like new">Like new</option>
+                <option value="Excellent">Excellent</option>
+                <option value="Good">Good</option>
+                <option value="Fair">Fair</option>
+              </select>
+              <div class="field-error">Please select a condition.</div>
+            </div>
+            <div class="field" style="grid-column: 1 / -1;">
+              <label class="field-label" for="s-location">Location <span style="color:var(--color-danger);">*</span></label>
+              <input type="text" id="s-location" name="location" class="field-input" required placeholder="e.g. Brooklyn, NY" aria-required="true">
+              <div class="field-error">Please enter your location.</div>
+            </div>
+            <div class="field" style="grid-column: 1 / -1;">
+              <label class="field-label" for="s-description">Description</label>
+              <textarea id="s-description" name="description" class="field-textarea" required placeholder="Tell buyers about the item — brand, age, condition, any flaws…" aria-required="true"></textarea>
+              <div class="field-error">Please add a description.</div>
+            </div>
+          </div>
+
+          <div class="field mt-8">
+            <label class="field-label" for="s-photos">Photos <span style="color:var(--color-danger);">*</span> <span class="field-hint">At least one clear photo.</span></label>
+            <input type="file" id="s-photos" name="photos" accept="image/*" multiple class="field-input" required aria-required="true">
+            <div class="field-error">Please add at least one photo.</div>
+            <div class="preview-card">
+              <div id="photo-preview" class="preview-media">Drop or select photos — they’ll appear here</div>
+            </div>
+          </div>
+
+          <div class="field mt-6">
+            <label class="text-sm" style="display:flex;align-items:center;gap:var(--space-2);cursor:pointer;">
+              <input type="checkbox" required> I own this item and it’s accurately described.
+              <div class="field-error">You must confirm.</div>
+            </label>
+          </div>
+
+          <button type="submit" class="btn btn--primary btn--lg w-full mt-8" id="publish-btn">Publish listing</button>
+        </form>
+
+        <div class="preview-card mt-8 hidden" id="publish-success">
+          <h3 class="font-semibold text-noir mb-2">Listing published!</h3>
+          <p class="text-muted mb-4">Your item is live on the marketplace.</p>
+          <a href="marketplace.html" class="btn btn--outline">Browse marketplace</a>
+          <a href="dashboard.html" class="btn btn--ghost ml-3">Go to dashboard</a>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container site-footer__inner">
+      <div>
+        <div class="brand__mark" aria-hidden="true" style="width:28px;height:28px;font-size:var(--text-xs);">R</div>
+        <div class="footer__brand mt-2">ReLoop</div>
+      </div>
+    </div>
+    <div class="footer__bottom">&copy; <span id="year"></span> ReLoop.</div>
+  </footer>
+
+  <script src="js/system.js"></script>
+  <script>
+    document.getElementById("year").textContent = new Date().getFullYear();
+    const form = document.getElementById("sell-form");
+    const fileInput = document.getElementById("s-photos");
+    const preview = document.getElementById("photo-preview");
+    const files = [];
+
+    fileInput.addEventListener("change", () => {
+      preview.innerHTML = "";
+      Array.from(fileInput.files).forEach((f) => {
+        if (!f.type.startsWith("image/")) return;
+        const url = URL.createObjectURL(f);
+        files.push(f);
+        const img = document.createElement("img");
+        img.src = url;
+        img.alt = "Listing photo preview";
+        img.style.width = "100%";
+        img.style.height = "100%";
+        img.style.objectFit = "cover";
+        preview.appendChild(img);
+      });
+    });
+
+    const success = document.getElementById("publish-success");
+    const btn = document.getElementById("publish-btn");
+    form.addEventListener("submit", (e) => {
+      e.preventDefault();
+      RELOOP.clearFieldErrors(form);
+      if (!RELOOP.validateForm(form)) return;
+      if (files.length === 0) {
+        fileInput.closest(".field").classList.add("field--error");
+        return;
+      }
+      const data = new FormData(form);
+      // Frontend-only demo (sample). Real upload handled by FastAPI in Phase 2.
+      const listing = {
+        id: Date.now(),
+        title: data.get("title"),
+        category: data.get("category") || "Uncategorized",
+        price: Number(data.get("price")),
+        condition: data.get("condition"),
+        location: data.get("location"),
+        description: data.get("description"),
+        images: files.map((f) => URL.createObjectURL(f)),
+        seller: RELOOP.getUser()?.name || "You",
+        listed: "just now",
+        rating: 0,
+        reviews: 0,
+      };
+      RELOOP.SAMPLE_PRODUCTS.unshift(listing);
+      btn.textContent = "Publishing…";
+      btn.disabled = true;
+      setTimeout(() => {
+        form.reset();
+        fileInput.value = "";
+        files.length = 0;
+        preview.innerHTML = "Drop or select photos — they'll appear here";
+        form.classList.add("hidden");
+        success.classList.remove("hidden");
+      }, 700);
+    });
+  </script>
+</body>
+</html>

@@ -1,0 +1,212 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Dashboard — ReLoop</title>
+  <meta name="description" content="Your ReLoop dashboard — activity, listings and orders.">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Georgia:ital,wght@0,400;0,700;1,400&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="css/system.css">
+  <style>
+    .stat-card { background: var(--color-background); border: var(--border-width) var(--border-style) var(--color-border); border-radius: var(--radius-lg); padding: var(--space-6); }
+    .stat-value { font-size: var(--text-2xl); font-weight: var(--font-weight-bold); color: var(--color-noir-black); }
+    .stat-label { font-size: var(--text-sm); color: var(--color-text-muted); }
+    .stat-delta { font-size: var(--text-xs); color: var(--color-success); margin-top: var(--space-1); }
+    .quick-actions { display: grid; grid-template-columns: repeat(3, 1fr); gap: var(--space-4); }
+    .action-card { border: var(--border-width) var(--border-style) var(--color-border); border-radius: var(--radius-lg); padding: var(--space-6); text-align: center; background: var(--color-background); transition: transform var(--transition-base), box-shadow var(--transition-base); }
+    .action-card:hover { transform: translateY(-2px); box-shadow: var(--shadow-md); }
+    .action-icon { width: 48px; height: 48px; border-radius: var(--radius-md); background: var(--color-muted-bg); display: flex; align-items: center; justify-content: center; margin: 0 auto var(--space-4); font-size: var(--text-xl); }
+    .recent-list { border: var(--border-width) var(--border-style) var(--color-border); border-radius: var(--radius-lg); overflow: hidden; background: var(--color-background); }
+    .recent-item { display: flex; align-items: center; gap: var(--space-4); padding: var(--space-4); border-bottom: var(--border-width) var(--border-style) var(--color-border-soft); }
+    .recent-item:last-child { border-bottom: none; }
+    .media-sm { width: 72px; height: 72px; border-radius: var(--radius-md); object-fit: cover; background: var(--color-muted-bg); }
+    .tab-nav { display: flex; gap: var(--space-1); border-bottom: var(--border-width) var(--border-style) var(--color-border-soft); margin-bottom: var(--space-6); }
+    .tab-btn { padding: var(--space-3) var(--space-6); font-size: var(--text-sm); font-weight: var(--font-weight-medium); color: var(--color-text-muted); border-bottom: 2px solid transparent; cursor: pointer; transition: color var(--transition-fast), border-color var(--transition-fast); background: none; border: none; }
+    .tab-btn--active { color: var(--color-primary); border-bottom-color: var(--color-primary); }
+    .tab-panel { display: none; }
+    .tab-panel--active { display: block; }
+    @media (max-width: 768px) {
+      .quick-actions { grid-template-columns: 1fr; }
+    }
+  </style>
+</head>
+<body>
+  <a href="#main" class="visually-hidden">Skip to main content</a>
+
+  <header class="site-header" id="header">
+    <div class="container site-header__inner">
+      <a href="index.html" class="brand" aria-label="ReLoop home">
+        <span class="brand__mark" aria-hidden="true">R</span>
+        ReLoop
+      </a>
+      <nav class="nav" aria-label="Main navigation">
+        <button class="nav__toggle" aria-label="Open menu" aria-expanded="false">☰</button>
+        <a href="index.html" class="nav__link">Home</a>
+        <a href="marketplace.html" class="nav__link">Marketplace</a>
+        <a href="sell-product.html" class="nav__link nav__sell">Sell</a>
+        <div class="nav__actions">
+          <a href="wishlist.html" class="nav__link" aria-label="Wishlist">❤</a>
+          <a href="cart.html" class="nav__link" aria-label="Cart">🛒 <span class="nav__cart-count">0</span></a>
+          <a href="dashboard.html" class="nav__link nav__profile nav__link--active">
+            <span class="nav__user-name text-sm"></span>
+          </a>
+          <a href="#" class="nav__link nav__logout hidden">Log out</a>
+        </div>
+      </nav>
+    </div>
+  </header>
+
+  <main id="main">
+    <section class="section--lg">
+      <div class="container">
+        <header class="mb-8">
+          <div class="flex justify-between items-start mb-4">
+            <div>
+              <h1 id="dashboard-greeting" class="font-display text-3xl text-noir">Dashboard</h1>
+              <p id="dashboard-subtitle" class="text-muted">Your activity at a glance.</p>
+            </div>
+            <a href="sell-product.html" class="btn btn--primary">+ List an item</a>
+          </div>
+        </header>
+
+        <!-- Stats -->
+        <div class="grid grid--4 mb-8" id="stats">
+          <!-- populated by JS -->
+        </div>
+
+        <!-- Tabs -->
+        <div class="tab-nav">
+          <button class="tab-btn tab-btn--active" data-tab="overview">Overview</button>
+          <button class="tab-btn" data-tab="listings">My listings</button>
+          <button class="tab-btn" data-tab="orders">Orders</button>
+        </div>
+
+        <div class="tab-panel tab-panel--active" id="tab-overview">
+          <div class="quick-actions mb-8">
+            <div class="action-card">
+              <div class="action-icon">🛍</div>
+              <h3 class="font-semibold text-noir mb-2">Browse marketplace</h3>
+              <p class="text-sm text-muted">Explore second-hand finds.</p>
+              <a href="marketplace.html" class="text-xs text-cherry font-semibold mt-2 inline-block">Browse marketplace</a>
+            </div>
+            <div class="action-card">
+              <div class="action-icon">📦</div>
+              <h3 class="font-semibold text-noir mb-2">Sell something</h3>
+              <p class="text-sm text-muted">List an item in 60 seconds.</p>
+              <a href="sell-product.html" class="text-xs text-cherry font-semibold mt-2 inline-block">List an item</a>
+            </div>
+            <div class="action-card">
+              <div class="action-icon">❤</div>
+              <h3 class="font-semibold text-noir mb-2">Wishlist</h3>
+              <p class="text-sm text-muted">Saved favourites.</p>
+              <a href="wishlist.html" class="text-xs text-cherry font-semibold mt-2 inline-block">View wishlist</a>
+            </div>
+          </div>
+          <div class="recent-list">
+            <h3 class="font-semibold text-noir p-4" style="background:var(--color-muted-bg);border-bottom:var(--border-width) var(--border-style) var(--color-border-soft);">Recent activity</h3>
+            <div id="recent-activity" style="padding:0;">
+              <!-- populated by JS -->
+            </div>
+          </div>
+        </div>
+
+        <div class="tab-panel" id="tab-listings">
+          <div class="recent-list">
+            <h3 class="font-semibold text-noir p-4" style="background:var(--color-muted-bg);border-bottom:var(--border-width) var(--border-style) var(--color-border-soft);">My listings</h3>
+            <div id="my-listings" style="padding:0;">
+              <!-- populated by JS -->
+            </div>
+          </div>
+        </div>
+
+        <div class="tab-panel" id="tab-orders">
+          <div class="recent-list">
+            <h3 class="font-semibold text-noir p-4" style="background:var(--color-muted-bg);border-bottom:var(--border-width) var(--border-style) var(--color-border-soft);">My orders</h3>
+            <div id="my-orders" style="padding:0;">
+              <!-- populated by JS -->
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container site-footer__inner">
+      <div>
+        <div class="brand__mark" aria-hidden="true" style="width:28px;height:28px;font-size:var(--text-xs);">R</div>
+        <div class="footer__brand mt-2">ReLoop</div>
+      </div>
+    </div>
+    <div class="footer__bottom">&copy; <span id="year"></span> ReLoop.</div>
+  </footer>
+
+  <script src="js/system.js"></script>
+  <script>
+    document.getElementById("year").textContent = new Date().getFullYear();
+    const user = RELOOP.getUser();
+    const greeting = document.getElementById("dashboard-greeting");
+    const subtitle = document.getElementById("dashboard-subtitle");
+
+    if (!user) {
+      window.location.href = "auth.html";
+    }
+
+    greeting.textContent = `Hi, ${user.name}`;
+    subtitle.textContent = user.role === "seller"
+      ? "Manage your listings, orders and earnings."
+      : "Track your orders, wishlist and purchases.";
+
+    const isSeller = user.role === "seller";
+    // hide sell tab if buyer? keep all tabs but listings empty for buyer
+    const tabBtns = document.querySelectorAll(".tab-btn");
+    const tabPanels = document.querySelectorAll(".tab-panel");
+    tabBtns.forEach((btn) => {
+      RELOOP.on(btn, "click", () => {
+        tabBtns.forEach((b) => b.classList.remove("tab-btn--active"));
+        tabPanels.forEach((p) => p.classList.remove("tab-panel--active"));
+        btn.classList.add("tab-btn--active");
+        document.getElementById("tab-" + btn.dataset.tab).classList.add("tab-panel--active");
+      });
+    });
+
+    // Stats
+    const stats = [
+      { value: RELOOP.state.cart.length, label: "Cart items", delta: "" },
+      { value: RELOOP.state.wishlist.length, label: "Wishlisted", delta: "" },
+      { value: isSeller ? 3 : 0, label: "Active listings", delta: "+0 this week" },
+      { value: isSeller ? 2 : 4, label: "Orders", delta: "" },
+    ];
+    if (!isSeller) stats.splice(2, 1, { value: 4, label: "Orders", delta: "" });
+    document.getElementById("stats").innerHTML = stats.map((s) => `
+      <div class="stat-card">
+        <div class="stat-value">${s.value}</div>
+        <div class="stat-label">${s.label}</div>
+        ${s.delta ? `<div class="stat-delta">${s.delta}</div>` : ""}
+      </div>
+    `).join("");
+
+    const recent = [
+      { title: "Mid-Century Teak Sideboard", price: 450, status: "Purchased", img: "https://images.unsplash.com/photo-1563329432-4e69f0575203?w=200&q=80" },
+      { title: "Patagonia Fleece Jacket", price: 45, status: "Saved", img: "https://images.unsplash.com/photo-1544904811-1e7e72d6bb35?w=200&q=80" },
+      { title: "Film Camera — Canon AE-1", price: 180, status: "Viewed", img: "https://images.unsplash.com/photo-1516035069371-29a1b2440332?w=200&q=80" },
+    ];
+    document.getElementById("recent-activity").innerHTML = recent.map((r) => `
+      <div class="recent-item">
+        <img src="${r.img}" alt="${r.title}" class="media-sm">
+        <div style="flex:1;min-width:0;">
+          <div class="text-sm font-medium text-noir" style="overflow:hidden;text-overflow:ellipsis;white-space:nowrap;">${r.title}</div>
+          <div class="text-xs text-muted">$${r.price}</div>
+        </div>
+        <span class="text-xs font-semibold" style="background:var(--color-muted-bg);padding:2px 8px;border-radius:var(--radius-full);">${r.status}</span>
+      </div>
+    `).join("");
+
+    // Listings / orders placeholders
+    document.getElementById("my-listings").innerHTML = `<div class="text-center p-8 text-muted">No listings yet. <a href="sell-product.html" class="text-cherry font-medium">List your first item</a></div>`;
+    document.getElementById("my-orders").innerHTML = `<div class="text-center p-8 text-muted">No orders yet.</div>`;
+  </script>
+</body>
+</html>

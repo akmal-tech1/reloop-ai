@@ -1,0 +1,192 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Marketplace — ReLoop</title>
+  <meta name="description" content="Browse second-hand products on ReLoop. Furniture, electronics, clothing, home goods and more.">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Georgia:ital,wght@0,400;0,700;1,400&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="css/system.css">
+  <style>
+    .filter-bar {
+      display: grid;
+      grid-template-columns: 1fr auto auto;
+      gap: var(--space-4);
+      align-items: end;
+      margin-bottom: var(--space-8);
+      padding: var(--space-6);
+      background: var(--color-muted-bg);
+      border: var(--border-width) var(--border-style) var(--color-border);
+      border-radius: var(--radius-lg);
+    }
+    .results-summary { font-size: var(--text-sm); color: var(--color-text-muted); margin-bottom: var(--space-4); }
+    .sort-select { padding: var(--space-2) var(--space-3); border: var(--border-width) var(--border-style) var(--color-border); border-radius: var(--radius-md); background: var(--color-background); font-size: var(--text-sm); }
+    @media (max-width: 768px) {
+      .filter-bar { grid-template-columns: 1fr; }
+    }
+  </style>
+</head>
+<body>
+  <a href="#main" class="visually-hidden">Skip to main content</a>
+
+  <header class="site-header" id="header">
+    <div class="container site-header__inner">
+      <a href="index.html" class="brand" aria-label="ReLoop home">
+        <span class="brand__mark" aria-hidden="true">R</span>
+        ReLoop
+      </a>
+      <nav class="nav" aria-label="Main navigation">
+        <button class="nav__toggle" aria-label="Open menu" aria-expanded="false">☰</button>
+        <a href="index.html" class="nav__link">Home</a>
+        <a href="marketplace.html" class="nav__link nav__link--active">Marketplace</a>
+        <a href="sell-product.html" class="nav__link nav__sell">Sell</a>
+        <div class="nav__actions">
+          <a href="wishlist.html" class="nav__link" aria-label="Wishlist">❤</a>
+          <a href="cart.html" class="nav__link" aria-label="Cart">🛒 <span class="nav__cart-count">0</span></a>
+          <a href="auth.html" class="nav__link nav__login">Log in</a>
+          <div class="nav__profile hidden nav__actions" style="display:flex;align-items:center;gap:var(--space-2);">
+            <span class="nav__user-name text-sm"></span>
+            <a href="profile.html" class="btn btn--ghost btn--sm">Profile</a>
+          </div>
+          <a href="#" class="nav__link nav__logout hidden">Log out</a>
+        </div>
+      </nav>
+    </div>
+  </header>
+
+  <main id="main">
+    <section class="section--lg">
+      <div class="container">
+        <header class="mb-8">
+          <h1 class="font-display text-3xl text-noir mb-2">Marketplace</h1>
+          <p class="text-muted">Discover quality second-hand goods near you.</p>
+        </header>
+
+        <!-- Search + filters -->
+        <div class="filter-bar" role="search" aria-label="Product search and filters">
+          <div class="field" style="margin-bottom:0;">
+            <input type="search" id="search-input" class="field-input" placeholder="Search products…" aria-label="Search products">
+          </div>
+          <select id="category-filter" class="field-input">
+            <option value="">All categories</option>
+            <option value="Furniture">Furniture</option>
+            <option value="Electronics">Electronics</option>
+            <option value="Clothing">Clothing</option>
+            <option value="Home &amp; Kitchen">Home &amp; Kitchen</option>
+            <option value="Books &amp; Media">Books &amp; Media</option>
+            <option value="Sports &amp; Outdoors">Sports &amp; Outdoors</option>
+          </select>
+          <select id="sort-filter" class="sort-select">
+            <option value="newest">Newest first</option>
+            <option value="price-asc">Price: low to high</option>
+            <option value="price-desc">Price: high to low</option>
+          </select>
+        </div>
+
+        <div class="results-summary" id="results-summary">Showing <span id="count">0</span> items</div>
+
+        <div class="grid grid--4" id="marketplace-grid" aria-label="Products">
+          <!-- populated by JS -->
+        </div>
+
+        <div class="mt-8 text-center" id="empty-state" style="display:none;">
+          <p class="text-muted text-lg">No items match your filters.</p>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container site-footer__inner">
+      <div>
+        <div class="brand__mark" aria-hidden="true" style="width:28px;height:28px;font-size:var(--text-xs);">R</div>
+        <div class="footer__brand mt-2">ReLoop</div>
+        <p class="text-sm text-muted mt-4">The second-hand marketplace, reimagined.</p>
+      </div>
+      <div>
+        <div class="footer__title">Marketplace</div>
+        <ul class="footer__list">
+          <li><a href="index.html" class="footer__link">Home</a></li>
+          <li><a href="sell-product.html" class="footer__link">Sell an item</a></li>
+          <li><a href="#" class="footer__link">Categories</a></li>
+        </ul>
+      </div>
+      <div>
+        <div class="footer__title">Help</div>
+        <ul class="footer__list">
+          <li><a href="#" class="footer__link">How it works</a></li>
+          <li><a href="#" class="footer__link">FAQ</a></li>
+          <li><a href="#" class="footer__link">Contact us</a></li>
+        </ul>
+      </div>
+      <div>
+        <div class="footer__title">Legal</div>
+        <ul class="footer__list">
+          <li><a href="#" class="footer__link">Privacy</a></li>
+          <li><a href="#" class="footer__link">Terms</a></li>
+          <li><a href="#" class="footer__link">Safety</a></li>
+        </ul>
+      </div>
+    </div>
+    <div class="footer__bottom">&copy; <span id="year"></span> ReLoop.</div>
+  </footer>
+
+  <div id="toast" class="hidden" style="position:fixed;bottom:24px;right:24px;background:var(--color-noir-black);color:#fff;padding:var(--space-3) var(--space-6);border-radius:var(--radius-md);box-shadow:var(--shadow-lg);z-index:100;font-size:var(--text-sm);"></div>
+
+  <script src="js/system.js"></script>
+  <script>
+    document.getElementById("year").textContent = new Date().getFullYear();
+
+    const grid = document.getElementById("marketplace-grid");
+    const summary = document.getElementById("results-summary");
+    const countEl = document.getElementById("count");
+    const empty = document.getElementById("empty-state");
+    const searchInput = document.getElementById("search-input");
+    const categoryFilter = document.getElementById("category-filter");
+    const sortFilter = document.getElementById("sort-filter");
+
+    const products = RELOOP.SAMPLE_PRODUCTS.slice();
+
+    function render(list) {
+      countEl.textContent = list.length;
+      if (list.length === 0) {
+        grid.style.display = "none";
+        empty.style.display = "block";
+        summary.textContent = "No matching items";
+      } else {
+        grid.style.display = "grid";
+        empty.style.display = "none";
+        RELOOP.renderProductGrid(list, "#marketplace-grid");
+        summary.textContent = `Showing ${list.length} items`;
+      }
+    }
+
+    function applyFilters() {
+      const q = searchInput.value.toLowerCase().trim();
+      const cat = categoryFilter.value;
+      let filtered = products.filter((p) => {
+        const matchText = q === "" ||
+          p.title.toLowerCase().includes(q) ||
+          p.category.toLowerCase().includes(q) ||
+          p.seller.toLowerCase().includes(q) ||
+          p.location.toLowerCase().includes(q);
+        const matchCat = cat === "" || p.category === cat;
+        return matchText && matchCat;
+      });
+      const sort = sortFilter.value;
+      if (sort === "price-asc") filtered.sort((a, b) => a.price - b.price);
+      else if (sort === "price-desc") filtered.sort((a, b) => b.price - a.price);
+      // newest first is default order
+      render(filtered);
+    }
+
+    RELOOP.on(searchInput, "input", applyFilters);
+    RELOOP.on(categoryFilter, "change", applyFilters);
+    RELOOP.on(sortFilter, "change", applyFilters);
+
+    render(products);
+  </script>
+</body>
+</html>

@@ -1,0 +1,228 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Product Details — ReLoop</title>
+  <meta name="description" content="View product details on ReLoop second-hand marketplace.">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Georgia:ital,wght@0,400;0,700;1,400&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="css/system.css">
+  <style>
+    .product-gallery { display: grid; grid-template-columns: 1fr 1fr; gap: var(--space-6); align-items: start; }
+    .main-image { height: 420px; background: var(--color-muted-bg); border-radius: var(--radius-lg); overflow: hidden; border: var(--border-width) var(--border-style) var(--color-border); position: relative; }
+    .main-image img { width: 100%; height: 100%; object-fit: cover; display: block; }
+    .thumb-list { display: grid; grid-template-columns: repeat(4, 1fr); gap: var(--space-2); }
+    .thumb { height: 80px; background: var(--color-muted-bg); border-radius: var(--radius-md); overflow: hidden; cursor: pointer; border: var(--border-width) var(--border-style) transparent; object-fit: cover; }
+    .thumb--active { border-color: var(--color-primary); }
+    .meta-row { display: flex; gap: var(--space-4); flex-wrap: wrap; margin: var(--space-4) 0; }
+    .meta-item { font-size: var(--text-sm); color: var(--color-text-muted); background: var(--color-muted-bg); padding: var(--space-2) var(--space-4); border-radius: var(--radius-md); }
+    .actions-stack { display: flex; flex-direction: column; gap: var(--space-3); margin-top: var(--space-6); }
+    .quantity { display: flex; align-items: center; gap: var(--space-3); font-size: var(--text-sm); }
+    .qty-btn { width: 32px; height: 32px; border: var(--border-width) var(--border-style) var(--color-border); background: var(--color-background); border-radius: var(--radius-md); display: flex; align-items: center; justify-content: center; cursor: pointer; }
+    .share { font-size: var(--text-sm); color: var(--color-text-muted); display: flex; align-items: center; gap: var(--space-2); margin-top: var(--space-4); cursor: pointer; }
+    .share:hover { color: var(--color-primary); }
+    .description { line-height: var(--leading-relaxed); color: var(--color-text); white-space: pre-line; margin-bottom: var(--space-6); }
+    .seller-card { display: flex; gap: var(--space-4); align-items: center; padding: var(--space-6); background: var(--color-muted-bg); border-radius: var(--radius-lg); border: var(--border-width) var(--border-style) var(--color-border); }
+    .seller-avatar { width: 56px; height: 56px; border-radius: var(--radius-full); background: var(--color-primary); color: #fff; display: flex; align-items: center; justify-content: center; font-weight: var(--font-weight-bold); font-size: var(--text-lg); flex-shrink: 0; }
+    .seller-info { flex: 1; }
+    .seller-name { font-weight: var(--font-weight-semibold); color: var(--color-noir-black); }
+    .seller-meta { font-size: var(--text-sm); color: var(--color-text-muted); }
+    .related-title { font-family: var(--font-display); font-size: var(--text-xl); font-weight: var(--font-weight-bold); margin-bottom: var(--space-4); }
+    @media (max-width: 768px) {
+      .product-gallery { grid-template-columns: 1fr; }
+      .thumb-list { display: none; }
+    }
+  </style>
+</head>
+<body>
+  <a href="#main" class="visually-hidden">Skip to main content</a>
+
+  <header class="site-header" id="header">
+    <div class="container site-header__inner">
+      <a href="index.html" class="brand" aria-label="ReLoop home">
+        <span class="brand__mark" aria-hidden="true">R</span>
+        ReLoop
+      </a>
+      <nav class="nav" aria-label="Main navigation">
+        <button class="nav__toggle" aria-label="Open menu" aria-expanded="false">☰</button>
+        <a href="index.html" class="nav__link">Home</a>
+        <a href="marketplace.html" class="nav__link">Marketplace</a>
+        <a href="sell-product.html" class="nav__link nav__sell">Sell</a>
+        <div class="nav__actions">
+          <a href="wishlist.html" class="nav__link" aria-label="Wishlist">❤</a>
+          <a href="cart.html" class="nav__link" aria-label="Cart">🛒 <span class="nav__cart-count">0</span></a>
+          <a href="auth.html" class="nav__link nav__login">Log in</a>
+          <div class="nav__profile hidden nav__actions" style="display:flex;align-items:center;gap:var(--space-2);">
+            <span class="nav__user-name text-sm"></span>
+            <a href="profile.html" class="btn btn--ghost btn--sm">Profile</a>
+          </div>
+          <a href="#" class="nav__link nav__logout hidden">Log out</a>
+        </div>
+      </nav>
+    </div>
+  </header>
+
+  <main id="main">
+    <section class="section--lg">
+      <div class="container">
+        <nav style="margin-bottom:var(--space-6);font-size:var(--text-xs);color:var(--color-text-light);">
+          <a href="marketplace.html" style="color:var(--color-primary);">Marketplace</a> &rsaquo;
+          <span id="product-category" style="color:var(--color-text-muted);">Product</span>
+        </nav>
+
+        <div class="product-gallery" id="product-gallery">
+          <!-- populated by JS -->
+        </div>
+
+        <div class="mt-8" id="product-info">
+          <!-- populated by JS -->
+        </div>
+
+        <!-- Related products -->
+        <section class="mt-12" aria-labelledby="related-title">
+          <h2 id="related-title" class="font-display text-2xl text-noir mb-6">You may also like</h2>
+          <div class="grid grid--4" id="related-grid" aria-label="Related products">
+            <!-- populated by JS -->
+          </div>
+        </section>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container site-footer__inner">
+      <div>
+        <div class="brand__mark" aria-hidden="true" style="width:28px;height:28px;font-size:var(--text-xs);">R</div>
+        <div class="footer__brand mt-2">ReLoop</div>
+        <p class="text-sm text-muted mt-4">The second-hand marketplace, reimagined.</p>
+      </div>
+      <div>
+        <div class="footer__title">Marketplace</div>
+        <ul class="footer__list">
+          <li><a href="index.html" class="footer__link">Home</a></li>
+          <li><a href="marketplace.html" class="footer__link">Marketplace</a></li>
+          <li><a href="sell-product.html" class="footer__link">Sell an item</a></li>
+        </ul>
+      </div>
+      <div>
+        <div class="footer__title">Help</div>
+        <ul class="footer__list">
+          <li><a href="#" class="footer__link">How it works</a></li>
+          <li><a href="#" class="footer__link">FAQ</a></li>
+          <li><a href="#" class="footer__link">Contact us</a></li>
+        </ul>
+      </div>
+      <div>
+        <div class="footer__title">Legal</div>
+        <ul class="footer__list">
+          <li><a href="#" class="footer__link">Privacy</a></li>
+          <li><a href="#" class="footer__link">Terms</a></li>
+          <li><a href="#" class="footer__link">Safety</a></li>
+        </ul>
+      </div>
+    </div>
+    <div class="footer__bottom">&copy; <span id="year"></span> ReLoop.</div>
+  </footer>
+
+  <div id="toast" class="hidden" style="position:fixed;bottom:24px;right:24px;background:var(--color-noir-black);color:#fff;padding:var(--space-3) var(--space-6);border-radius:var(--radius-md);box-shadow:var(--shadow-lg);z-index:100;font-size:var(--text-sm);"></div>
+
+  <script src="js/system.js"></script>
+  <script>
+    document.getElementById("year").textContent = new Date().getFullYear();
+    const params = new URLSearchParams(window.location.search);
+    const id = Number(params.get("id"));
+    const product = RELOOP.SAMPLE_PRODUCTS.find((p) => p.id === id);
+    const gallery = document.getElementById("product-gallery");
+    const info = document.getElementById("product-info");
+    const related = document.getElementById("related-grid");
+
+    if (!product) {
+      info.innerHTML = `<div class="card p-12 text-center"><h2 class="text-xl">Product not found</h2><p class="text-muted mt-2">The item you requested doesn't exist.</p><a href="marketplace.html" class="btn btn--primary mt-4 inline-block">Browse marketplace</a></div>`;
+    } else {
+      document.title = product.title + " — ReLoop";
+      const mainImg = product.images[0];
+      const thumbs = (product.images || []).map((img, i) => `
+        <img src="${img}" alt="Thumbnail ${i+1}" class="thumb ${i===0?'thumb--active':''}" data-src="${img}">
+      `).join("");
+
+      gallery.innerHTML = `
+        <div class="main-image" id="main-image">
+          <img src="${mainImg}" alt="${product.title}" id="main-image-img">
+        </div>
+        <div class="thumb-list">${thumbs}</div>
+      `;
+
+      // thumbnail click
+      RELOOP.$$(".thumb").forEach((t) => RELOOP.on(t, "click", () => {
+        document.getElementById("main-image-img").src = t.dataset.src;
+        RELOOP.$$(".thumb").forEach((x) => x.classList.remove("thumb--active"));
+        t.classList.add("thumb--active");
+      }));
+
+      info.innerHTML = `
+        <div class="flex justify-between items-start">
+          <div>
+            <span class="text-xs font-semibold text-cherry">${product.category}</span>
+            <h1 class="font-display text-3xl text-noir mt-2 mb-4 leading-tight">${product.title}</h1>
+            <div class="meta-row">
+              <span class="meta-item">Condition: ${product.condition}</span>
+              <span class="meta-item">${product.location}</span>
+              <span class="meta-item">Listed ${product.listed}</span>
+            </div>
+          </div>
+          <div class="text-right" style="min-width:140px;">
+            <div class="text-4xl font-bold text-noir mb-2">${RELOOP.formatPrice(product.price)}</div>
+            <span class="text-sm text-muted">per item</span>
+          </div>
+        </div>
+
+        <div class="actions-stack">
+          <div class="quantity">
+            <span>Qty</span>
+            <button class="qty-btn" aria-label="Decrease">−</button>
+            <span id="qty-value">1</span>
+            <button class="qty-btn" aria-label="Increase">+</button>
+          </div>
+          <button class="btn btn--primary btn--lg" id="add-to-cart">Add to cart</button>
+          <button class="btn btn--outline btn--lg" id="add-wishlist">Save to wishlist</button>
+        </div>
+
+        <div class="share" aria-label="Share">Share <span>↗</span></div>
+
+        <h3 class="text-lg font-semibold text-noir mt-10 mb-3">Description</h3>
+        <div class="description">${`A lovely ${product.category.toLowerCase()} in ${product.condition.toLowerCase()} condition, located in ${product.location}. Listed by ${product.seller} ${product.listed}. A great second-hand find ready for its next home.`}</h3>
+
+        <div class="seller-card mt-10">
+          <div class="seller-avatar">${product.seller.split(" ").map(n=>n[0]).join("")}</div>
+          <div class="seller-info">
+            <div class="seller-name">${product.seller}</div>
+            <div class="seller-meta">⭐ ${product.rating}, ${product.reviews} reviews, Member since 2023</div>
+          </div>
+          <button class="btn btn--outline btn--sm">Message seller</button>
+        </div>
+      `;
+
+      RELOOP.on(document.getElementById("add-to-cart"), "click", () => {
+        RELOOP.addToCart(product.id);
+      });
+      RELOOP.on(document.getElementById("add-wishlist"), "click", () => {
+        if (!RELOOP.state.wishlist.includes(product.id)) RELOOP.state.wishlist.push(product.id);
+        const t = document.getElementById("toast");
+        t.textContent = `${product.title} saved to wishlist`;
+        t.classList.remove("hidden");
+        setTimeout(() => t.classList.add("hidden"), 2000);
+      });
+    }
+
+    // Related: same category, excluding self
+    const relatedProducts = RELOOP.SAMPLE_PRODUCTS.filter((p) => p.category === product.category && p.id !== id).slice(0, 4);
+    if (relatedProducts.length) {
+      RELOOP.renderProductGrid(relatedProducts, "#related-grid");
+    } else {
+      document.getElementById("related-title").closest("section").style.display = "none";
+    }
+  </script>
+</body>
+</html>

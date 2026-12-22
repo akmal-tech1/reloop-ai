@@ -1,0 +1,333 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Sign in or create account — ReLoop</title>
+  <meta name="description" content="Sign in to ReLoop or create a new account to buy and sell quality second-hand goods.">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Georgia:ital,wght@0,400;0,700;1,400&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="css/system.css">
+  <style>
+    .auth-page { background: var(--color-background); }
+    .auth-split {
+      display: grid;
+      grid-template-columns: 44% 56%;
+      min-height: 100vh;
+    }
+
+    /* Brand panel — the one memorable element */
+    .auth-brand {
+      background: var(--color-cotton);
+      padding: var(--space-10);
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      gap: var(--space-8);
+      position: relative;
+      overflow: hidden;
+    }
+    .auth-brand__body { max-width: 30ch; }
+    .auth-brand__title {
+      font-family: var(--font-display);
+      font-size: clamp(2rem, 3.4vw, 3.1rem);
+      line-height: 1.08;
+      letter-spacing: -0.01em;
+      color: var(--color-noir-black);
+    }
+    .auth-brand__desc {
+      color: var(--color-text-muted);
+      font-size: var(--text-lg);
+      line-height: 1.6;
+      margin-top: var(--space-5);
+      max-width: 34ch;
+    }
+    .auth-brand__figure {
+      margin: 0;
+      border-radius: var(--radius-lg);
+      overflow: hidden;
+      aspect-ratio: 5 / 3;
+      border: var(--border-width) var(--border-style) var(--color-border);
+    }
+    .auth-brand__figure img { width: 100%; height: 100%; object-fit: cover; }
+
+    /* Form panel */
+    .auth-main {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: var(--space-10) var(--space-6);
+    }
+    .auth-card { width: 100%; max-width: 430px; }
+
+    /* Segmented tabs */
+    .auth-tabs {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 4px;
+      background: var(--color-muted-bg);
+      border: var(--border-width) var(--border-style) var(--color-border);
+      border-radius: var(--radius-md);
+      padding: 4px;
+      margin-bottom: var(--space-8);
+    }
+    .auth-tab {
+      padding: var(--space-3) var(--space-4);
+      font-size: var(--text-sm);
+      font-weight: var(--font-weight-semibold);
+      color: var(--color-text-muted);
+      border-radius: var(--radius-sm);
+      background: transparent;
+      border: none;
+      cursor: pointer;
+      transition: background-color var(--transition-fast), color var(--transition-fast);
+    }
+    .auth-tab:hover { color: var(--color-noir-black); }
+    .auth-tab--active {
+      background: var(--color-background);
+      color: var(--color-noir-black);
+      box-shadow: var(--shadow-sm);
+    }
+
+    .auth-card__head { margin-bottom: var(--space-6); }
+    .auth-card__head h2 {
+      font-family: var(--font-display);
+      font-size: var(--text-2xl);
+      color: var(--color-noir-black);
+      margin-bottom: var(--space-2);
+    }
+    .auth-card__head p { color: var(--color-text-muted); font-size: var(--text-sm); }
+
+    .password-field { position: relative; }
+    .password-field .field-input { padding-right: 4.5rem; }
+    .password-toggle {
+      position: absolute;
+      right: 8px;
+      top: 50%;
+      transform: translateY(-50%);
+      font-size: var(--text-xs);
+      font-weight: var(--font-weight-semibold);
+      color: var(--color-cherry-red);
+      background: transparent;
+      border: none;
+      cursor: pointer;
+      padding: var(--space-2);
+      border-radius: var(--radius-sm);
+    }
+    .password-toggle:hover { background: var(--color-muted-bg); }
+
+    .auth-row {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: var(--space-3);
+      margin: var(--space-2) 0 var(--space-6);
+      font-size: var(--text-sm);
+      flex-wrap: wrap;
+    }
+    .auth-check { display: flex; align-items: flex-start; gap: var(--space-2); cursor: pointer; color: var(--color-text); }
+    .auth-check input { margin-top: 3px; accent-color: var(--color-cherry-red); }
+    .auth-link { color: var(--color-cherry-red); font-weight: var(--font-weight-semibold); }
+    .auth-link:hover { text-decoration: underline; }
+    .auth-link--btn { background: none; border: none; cursor: pointer; font: inherit; padding: 0; }
+
+    .auth-switch {
+      text-align: center;
+      font-size: var(--text-sm);
+      color: var(--color-text-muted);
+      margin-top: var(--space-6);
+    }
+
+    @media (max-width: 900px) {
+      .auth-split { grid-template-columns: 1fr; }
+      .auth-brand { padding: var(--space-8) var(--space-6); gap: var(--space-4); }
+      .auth-brand__figure { display: none; }
+      .auth-brand__title { font-size: var(--text-3xl); }
+      .auth-brand__desc { font-size: var(--text-base); margin-top: var(--space-3); }
+      .auth-main { padding: var(--space-8) var(--space-4); align-items: flex-start; }
+    }
+  </style>
+</head>
+<body class="auth-page">
+  <main class="auth-split">
+    <!-- Brand panel -->
+    <aside class="auth-brand">
+      <a href="index.html" class="brand" aria-label="ReLoop home">
+        <span class="brand__mark" aria-hidden="true">R</span>
+        ReLoop
+      </a>
+      <div class="auth-brand__body">
+        <h1 class="auth-brand__title">Give good things another life.</h1>
+        <p class="auth-brand__desc">Buy and sell quality second-hand furniture, electronics and home goods — and keep them in the loop.</p>
+      </div>
+      <figure class="auth-brand__figure">
+        <img src="https://images.unsplash.com/photo-1563329432-4e69f0575203?w=1000&q=80" alt="A mid-century teak sideboard, a typical second-hand find on ReLoop">
+      </figure>
+    </aside>
+
+    <!-- Auth card -->
+    <section class="auth-main" aria-label="Account access">
+      <div class="auth-card">
+        <div class="auth-tabs" role="tablist" aria-label="Sign in or create account">
+          <button class="auth-tab auth-tab--active" id="tab-signin" role="tab" aria-selected="true" aria-controls="panel-signin" data-tab="signin">Sign in</button>
+          <button class="auth-tab" id="tab-signup" role="tab" aria-selected="false" aria-controls="panel-signup" data-tab="signup">Create account</button>
+        </div>
+
+        <!-- Sign in -->
+        <div id="panel-signin" role="tabpanel" aria-labelledby="tab-signin">
+          <header class="auth-card__head">
+            <h2>Welcome back</h2>
+            <p>Sign in to keep browsing your saved finds.</p>
+          </header>
+          <form id="signin-form" novalidate>
+            <div class="field">
+              <label class="field-label" for="si-email">Email</label>
+              <input type="email" id="si-email" name="email" class="field-input" required placeholder="you@example.com" autocomplete="email">
+              <div class="field-error">Enter a valid email address.</div>
+            </div>
+            <div class="field">
+              <label class="field-label" for="si-password">Password</label>
+              <div class="password-field">
+                <input type="password" id="si-password" name="password" class="field-input" required placeholder="Your password" autocomplete="current-password">
+                <button type="button" class="password-toggle" data-target="si-password" aria-label="Show password">Show</button>
+              </div>
+              <div class="field-error">Enter your password.</div>
+            </div>
+            <div class="auth-row">
+              <label class="auth-check"><input type="checkbox" name="remember"> Remember me</label>
+              <a href="#" class="auth-link">Forgot password?</a>
+            </div>
+            <button type="submit" class="btn btn--primary btn--lg w-full">Sign in</button>
+          </form>
+          <p class="auth-switch">New to ReLoop? <button type="button" class="auth-link auth-link--btn" data-goto="signup">Create an account</button></p>
+        </div>
+
+        <!-- Create account -->
+        <div id="panel-signup" role="tabpanel" aria-labelledby="tab-signup" hidden>
+          <header class="auth-card__head">
+            <h2>Create your account</h2>
+            <p>Join ReLoop to buy and sell second-hand goods.</p>
+          </header>
+          <form id="signup-form" novalidate>
+            <div class="field">
+              <label class="field-label" for="su-name">Full name</label>
+              <input type="text" id="su-name" name="fullName" class="field-input" required placeholder="Alex Rivera" autocomplete="name">
+              <div class="field-error">Enter your full name.</div>
+            </div>
+            <div class="field">
+              <label class="field-label" for="su-email">Email</label>
+              <input type="email" id="su-email" name="email" class="field-input" required placeholder="you@example.com" autocomplete="email">
+              <div class="field-error">Enter a valid email address.</div>
+            </div>
+            <div class="field">
+              <label class="field-label" for="su-password">Password</label>
+              <div class="password-field">
+                <input type="password" id="su-password" name="password" class="field-input" required minlength="6" placeholder="At least 6 characters" autocomplete="new-password">
+                <button type="button" class="password-toggle" data-target="su-password" aria-label="Show password">Show</button>
+              </div>
+              <div class="field-error">Use at least 6 characters.</div>
+            </div>
+            <div class="field">
+              <label class="field-label" for="su-role">I plan to</label>
+              <select id="su-role" name="role" class="field-input" required>
+                <option value="buyer">Buy items</option>
+                <option value="seller">Buy and sell items</option>
+              </select>
+            </div>
+            <div class="field">
+              <label class="auth-check">
+                <input type="checkbox" name="terms" required>
+                <span>I agree to the <a href="#" class="auth-link">Terms of Service</a> and <a href="#" class="auth-link">Privacy Policy</a>.</span>
+              </label>
+              <div class="field-error">Accept the terms to continue.</div>
+            </div>
+            <button type="submit" class="btn btn--primary btn--lg w-full">Create account</button>
+          </form>
+          <p class="auth-switch">Already have an account? <button type="button" class="auth-link auth-link--btn" data-goto="signin">Sign in</button></p>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <script src="js/system.js"></script>
+  <script>
+    // Tab switching
+    const tabs = document.querySelectorAll(".auth-tab");
+    const panels = { signin: document.getElementById("panel-signin"), signup: document.getElementById("panel-signup") };
+
+    function activate(mode, focusFirst = true) {
+      tabs.forEach((t) => {
+        const active = t.dataset.tab === mode;
+        t.classList.toggle("auth-tab--active", active);
+        t.setAttribute("aria-selected", String(active));
+      });
+      panels.signin.hidden = mode !== "signin";
+      panels.signup.hidden = mode !== "signup";
+      // move focus to the first field of the visible panel for keyboard users
+      if (focusFirst) {
+        const firstField = panels[mode].querySelector("input, select");
+        if (firstField) firstField.focus({ preventScroll: true });
+      }
+    }
+
+    tabs.forEach((t) => t.addEventListener("click", () => activate(t.dataset.tab)));
+    document.querySelectorAll("[data-goto]").forEach((b) => b.addEventListener("click", () => activate(b.dataset.goto)));
+
+    // Arrow-key support on the tablist
+    document.querySelector(".auth-tabs").addEventListener("keydown", (e) => {
+      if (e.key !== "ArrowLeft" && e.key !== "ArrowRight") return;
+      const current = document.querySelector(".auth-tab--active").dataset.tab;
+      const next = current === "signin" ? "signup" : "signin";
+      activate(next, false);
+      document.getElementById("tab-" + next).focus();
+    });
+
+    // Password show/hide
+    document.querySelectorAll(".password-toggle").forEach((btn) => {
+      btn.addEventListener("click", () => {
+        const input = document.getElementById(btn.dataset.target);
+        const show = input.type === "password";
+        input.type = show ? "text" : "password";
+        btn.textContent = show ? "Hide" : "Show";
+        btn.setAttribute("aria-label", show ? "Hide password" : "Show password");
+      });
+    });
+
+    // Sign in (frontend-only demo; real auth wired to FastAPI in Phase 2)
+    const signin = document.getElementById("signin-form");
+    signin.addEventListener("submit", (e) => {
+      e.preventDefault();
+      RELOOP.clearFieldErrors(signin);
+      if (!RELOOP.validateForm(signin)) return;
+      const email = signin.elements.email.value.trim();
+      const name = email.split("@")[0].replace(/[._-]+/g, " ").replace(/\b\w/g, (c) => c.toUpperCase());
+      RELOOP.setUser({ id: Date.now(), name: name || "ReLoop member", email, role: "buyer" });
+      window.location.href = "dashboard.html";
+    });
+
+    // Create account (frontend-only demo; real auth wired to FastAPI in Phase 2)
+    const signup = document.getElementById("signup-form");
+    signup.addEventListener("submit", (e) => {
+      e.preventDefault();
+      RELOOP.clearFieldErrors(signup);
+      let ok = RELOOP.validateForm(signup);
+      const terms = signup.querySelector('input[name="terms"]');
+      if (!terms.checked) {
+        ok = false;
+        terms.closest(".field").classList.add("field--error");
+      }
+      if (!ok) return;
+      const name = signup.elements.fullName.value.trim();
+      const email = signup.elements.email.value.trim();
+      const role = signup.elements.role.value;
+      RELOOP.setUser({ id: Date.now(), name, email, role });
+      window.location.href = "dashboard.html";
+    });
+
+    // Preselect mode from ?mode=signup (default: sign in)
+    const modeParam = new URLSearchParams(window.location.search).get("mode");
+    activate(modeParam === "signup" ? "signup" : "signin", false);
+  </script>
+</body>
+</html>
