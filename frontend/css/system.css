@@ -7,7 +7,7 @@
 /* ─── Design tokens ─────────────────────────────────────────────────────── */
 :root {
   /* Brand palette */
-  --color-cotton: #EDEBDD;
+  --color-cotton:black;
   --color-cherry-red: #810100;
   --color-maroon: #630000;
   --color-noir-black: #1B1717;
@@ -110,6 +110,110 @@ body {
   background-color: var(--color-background);
   -webkit-font-smoothing: antialiased;
   -moz-osx-font-smoothing: grayscale;
+}
+
+/* Homepage theme */
+body.home-page {
+  color: #FFFFFF;
+  background-color: #000000;
+}
+
+.home-page .site-header,
+.home-page .site-footer,
+.home-page .hero,
+.home-page .section,
+.home-page .section--sm,
+.home-page main {
+  background-color: #000000;
+}
+
+.home-page .site-header {
+  border-bottom-color: #2A2A2A;
+}
+
+.home-page .brand,
+.home-page .footer__brand,
+.home-page .footer__title,
+.home-page .hero__title,
+.home-page .text-noir {
+  color: #FFFFFF;
+}
+
+.home-page .nav__link,
+.home-page .hero__desc,
+.home-page .footer__link,
+.home-page .text-muted,
+.home-page .text-light,
+.home-page .footer__bottom {
+  color: #FFFFFF;
+}
+
+.home-page .nav {
+  background-color: #000000;
+}
+
+.home-page .hero__badge {
+  background-color: #000000;
+  border-color: #FFFFFF;
+  color: #FFFFFF;
+}
+
+.home-page .card {
+  background-color: #000000;
+  border-color: #FFFFFF;
+  color: #FFFFFF;
+}
+
+.home-page .card__title,
+.home-page .card__subtitle,
+.home-page .card__price,
+.home-page .card__body,
+.home-page .card__footer {
+  color: #FFFFFF;
+}
+
+.home-page .card__media {
+  background-color: #000000;
+  border-bottom: 1px solid #FFFFFF;
+}
+
+.home-page .card__footer {
+  border-top-color: #FFFFFF;
+}
+
+.home-page .btn--outline,
+.home-page .btn--ghost {
+  border-color: #FFFFFF;
+  color: #FFFFFF;
+  background-color: #000000;
+}
+
+.home-page .btn--outline:hover,
+.home-page .btn--ghost:hover {
+  border-color: #FFFFFF;
+  color: #FFFFFF;
+  background-color: #1A1A1A;
+}
+
+.home-page .btn--primary {
+  background-color: #000000;
+  border-color: #FFFFFF;
+  color: #FFFFFF;
+}
+
+.home-page .nav__link--active::after {
+  background-color: #FFFFFF;
+}
+
+.home-page .text-cherry,
+.home-page .nav__link:hover,
+.home-page .nav__link--active,
+.home-page .footer__link:hover {
+  color: #FFFFFF;
+}
+
+.home-page .site-footer {
+  border-top-color: #2A2A2A;
 }
 
 a {
